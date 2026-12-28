@@ -1,0 +1,16 @@
+{
+  "run_id": "octave25_pureCE_e20",
+  "mode": "octave25",
+  "high_frac": 0.25,
+  "roi40": 40,
+  "epochs": 20,
+  "training_objective": "Pure Cross-Entropy (zero KD, zero external teacher)",
+  "val50k_top1": 59.65200000000001,
+  "val50k_top5": 82.226,
+  "final_checkpoint_sha256": "ee423d9837ba2e794ce13f749a7b654217c9fcafed10fe8386ab8cfa6f893393",
+  "total_mac": 43524800,
+  "total_mac_M": 43.525,
+  "params": 716760,
+  "b02_peak_bytes": 76800,
+  "b02_peak_kib": 75.0
+}

@@ -1,0 +1,16 @@
+{
+  "run_id": "trisparse50_28_pureCE_e20",
+  "mode": "trisparse50_28",
+  "high_frac": 0.5,
+  "roi40": 28,
+  "epochs": 20,
+  "training_objective": "Pure Cross-Entropy (zero KD, zero external teacher)",
+  "val50k_top1": 58.867999999999995,
+  "val50k_top5": 81.58,
+  "final_checkpoint_sha256": "3dab6bc3856bb061758af44072883363c9ef7aa3b0b25a86dcd4fc2c8ef6b593",
+  "total_mac": 42404512,
+  "total_mac_M": 42.405,
+  "params": 720937,
+  "b02_peak_bytes": 75776,
+  "b02_peak_kib": 74.0
+}

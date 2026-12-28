@@ -1,0 +1,122 @@
+[
+  {
+    "epoch": 1,
+    "ce": 2.33334785169893,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1581.2
+  },
+  {
+    "epoch": 2,
+    "ce": 2.430254498395053,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1571.3
+  },
+  {
+    "epoch": 3,
+    "ce": 2.380096961806466,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1569.7
+  },
+  {
+    "epoch": 4,
+    "ce": 2.3441818709616418,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1582.9
+  },
+  {
+    "epoch": 5,
+    "ce": 2.317990442446538,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1569.7
+  },
+  {
+    "epoch": 6,
+    "ce": 2.2859136023602407,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1571.8
+  },
+  {
+    "epoch": 7,
+    "ce": 2.263022804974795,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1586.6
+  },
+  {
+    "epoch": 8,
+    "ce": 2.2355069691127354,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1567.2
+  },
+  {
+    "epoch": 9,
+    "ce": 2.206977111833555,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1579.8
+  },
+  {
+    "epoch": 10,
+    "ce": 2.180706037960567,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1575.9
+  },
+  {
+    "epoch": 11,
+    "ce": 2.150408560341293,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1576.4
+  },
+  {
+    "epoch": 12,
+    "ce": 2.11919188909121,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1582.0
+  },
+  {
+    "epoch": 13,
+    "ce": 2.088691006602345,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1577.8
+  },
+  {
+    "epoch": 14,
+    "ce": 2.0555954629486495,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1566.6
+  },
+  {
+    "epoch": 15,
+    "ce": 2.029196215009356,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1583.6
+  },
+  {
+    "epoch": 16,
+    "ce": 2.0011410831571457,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1593.4
+  },
+  {
+    "epoch": 17,
+    "ce": 1.9778577550665124,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1569.2
+  },
+  {
+    "epoch": 18,
+    "ce": 1.960267281722832,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1588.2
+  },
+  {
+    "epoch": 19,
+    "ce": 1.9479924776456454,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1570.4
+  },
+  {
+    "epoch": 20,
+    "ce": 1.9411749323883971,
+    "self_cam_kl": 0.0,
+    "elapsed_sec": 1576.0
+  }
+]

@@ -1,4 +1,26 @@
-# MCUNet DWT ImageNet Baseline
+# SieveNet（多域特征筛分网络 · Multi-Domain Feature Sieving Network）
+
+## 2026-12-28 SieveNet-F 与 SieveNet-FS 全量 ImageNet-1K 最终结果（纯 CE，零蒸馏）
+
+在前期系统性验证输入级小波/裁块/两遍早退难以突破静态缩放前沿后，**SieveNet** 转向在 MCUNet-in2 / DCR2 高分辨率倒残差块（`B02、B03、B04` 40×40 与 `B06、B07` 20×20）内部协同筛分**通道、频域（细节）与空间**冗余，保持完整 `160×160` RGB 输入与全部块间残差接口不变，全程采用**全量 ImageNet-1K 20 轮纯交叉熵（Pure CE，无 Teacher、无 KD）**训练并在完整官方 50,000 张验证集上评估：
+
+| 模型 | 筛分域 | 训练目标 | Val50k Top-1 | Val50k Top-5 | MAC / 图（相对 IN2 / DCR2） | 参数量 | B02 理论 INT8 峰值 |
+|---|---|---|---:|---:|---:|---:|---:|
+| MCUNet-in2 · RGB160 (F0) | 无（稠密基线） | 纯 CE | 61.028% | 83.326% | 67.287M（基准） | 729,392 | 325.0 KiB |
+| DCR2 Path 0 · RGB160（原版） | 通道 | 通道稀疏 | 59.856% | 82.640% | 57.687M（↓14.3% vs IN2） | 729,974 | 225.0 KiB |
+| **`SieveNet-F`**（`octave25`） | **通道 + 频域** | **纯 CE** | **59.652%** | **82.226%** | **43.525M（↓35.3% / ↓24.6%）** | **716,760** | **75.0 KiB（↓66.7%）** |
+| **`SieveNet-FS`**（`trisparse50_28`） | **通道 + 频域 + 空间** | **纯 CE** | **58.868%** | **81.580%** | **42.405M（↓37.0% / ↓26.5%）** | **720,937** | **74.0 KiB（↓67.1%）** |
+| DCR2 Path 0 · RGB112（静态基线） | 静态分辨率 | 纯 CE | 55.310% | 79.076% | 29.821M（↓55.7% vs IN2） | 729,974 | 110.3 KiB |
+
+- **`SieveNet-F`**：相对原版 `DCR2-160` Top-1 仅低 **0.204 pp**，同时再砍 **24.6% MAC**、参数量更低、B02 理论峰值激活暴降 **66.7%**（225 KiB → 75.0 KiB），高出同算力静态分辨率缩放前沿（57.55%）**+2.11 pp**；全程仅用标准静态 TFLM 算子，无动态选区器，可直接单文件导出 INT8 部署至 ESP32-S3。
+- **`SieveNet-FS`**：在 `SieveNet-F` 基础上进一步引入前景空间残差筛分（`B01` 4K 参数打分头 + 自身 `B17 Self-CAM` 闭环自监督），达到 **58.868% / 42.405M MAC / 74.0 KiB**（高出静态前沿 **+1.51 pp**）。
+
+- [SieveNet 完整技术说明、权重 SHA-256 与复现命令](results/sievenet_20261228/README.md) · [模型与训练源码](src/sievenet/)
+- [21 路细节/空间块选区信号雷达报告](results/sievenet_20261228/detail_spatial_radar/REPORT.md)
+
+![SieveNet Detail vs Spatial Signal Radar](results/sievenet_20261228/detail_spatial_radar/fig1_radar_comparison.png)
+
+---
 
 ## 2026-11-17 补零混合训练结果 原生80评估与224实验队列
 
